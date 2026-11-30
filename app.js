@@ -39,9 +39,9 @@
       features: [
         'Struktur informasi publik yang jelas untuk profil layanan dan distribusi obat',
         'Navigasi intuitif yang memudahkan masyarakat menemukan informasi penting',
-        'Tata letak responsif dengan HTML5, Tailwind CSS, dan interaksi JavaScript',
+        'Tata letak responsif dengan HTML5, CSS, dan interaksi JavaScript',
       ],
-      tags: ['HTML5', 'Tailwind CSS', 'JavaScript'],
+      tags: ['HTML5', 'CSS', 'JavaScript'],
       wireframe: 'portal',
     },
     {
