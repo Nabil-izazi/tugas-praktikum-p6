@@ -54,7 +54,7 @@
       shortDesc:
         'Prototipe web profil usaha kuliner lokal yang dibangun dalam kompetisi hackathon untuk membantu digitalisasi katalog menu dan informasi lokasi usaha.',
       modalDesc:
-        'Dibangun dalam waktu terbatas bersama tim pada ajang hackathon dengan fokus pada kecepatan akses, visualisasi menu kuliner yang menggugah, serta kemudahan navigasi pelanggan di perangkat mobile.',
+        'Dibangun dalam waktu terbatas bersama fadhil pada hackathon tekweb dengan fokus pada kecepatan akses, visualisasi menu kuliner yang menggugah, serta kemudahan navigasi pelanggan di perangkat mobile.',
       features: [
         'Katalog menu kuliner digital yang ringkas dan mudah dijelajahi pelanggan',
         'Informasi lokasi dan profil usaha lokal yang jelas serta cepat diakses',

@@ -1,6 +1,6 @@
 # Tugas Praktikum P6 — Portofolio Pribadi (Tailwind CSS)
 
-Halaman portofolio pribadi **Muhammad Nabil Izazi** (*Front-End Developer | UI Designer*) yang dibangun menggunakan HTML semantik, Tailwind CSS via CDN, dan JavaScript modular untuk tugas praktikum Pemrograman Web.
+Halaman portofolio pribadi **Muhammad Nabil Izazi** (*Front-End Developer | UI Designer*) yang dibangun menggunakan HTML semantik, Tailwind CSS via CDN, dan JavaScript modular untuk tugas praktikum Teknologi web.
 
 ## Fitur Utama
 
