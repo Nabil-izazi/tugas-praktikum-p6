@@ -1,8 +1,15 @@
 (function () {
+  const filterTabs = [
+    { key: 'all', label: 'Semua' },
+    { key: 'frontend', label: 'Frontend' },
+    { key: 'backend', label: 'Backend' },
+    { key: 'tools', label: 'Tools' },
+  ];
+
   const skillGroups = [
-    { title: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS', 'Vue.js'] },
-    { title: 'Backend', items: ['PHP', 'Laravel', 'MySQL'] },
-    { title: 'Design Tools & Workflow', items: ['Figma', 'Git'] },
+    { key: 'frontend', title: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS', 'Vue.js'] },
+    { key: 'backend', title: 'Backend', items: ['PHP', 'Laravel', 'MySQL'] },
+    { key: 'tools', title: 'Design Tools & Workflow', items: ['Figma', 'Git'] },
   ];
 
   const projects = [
@@ -39,9 +46,9 @@
       features: [
         'Struktur informasi publik yang jelas untuk profil layanan dan distribusi obat',
         'Navigasi intuitif yang memudahkan masyarakat menemukan informasi penting',
-        'Tata letak responsif dengan HTML5, CSS, dan interaksi JavaScript',
+        'Tata letak responsif dengan HTML5, Tailwind CSS, dan interaksi JavaScript',
       ],
-      tags: ['HTML5', 'CSS', 'JavaScript'],
+      tags: ['HTML5', 'Tailwind CSS', 'JavaScript'],
       wireframe: 'portal',
     },
     {
@@ -54,7 +61,7 @@
       shortDesc:
         'Prototipe web profil usaha kuliner lokal yang dibangun dalam kompetisi hackathon untuk membantu digitalisasi katalog menu dan informasi lokasi usaha.',
       modalDesc:
-        'Dibangun dalam waktu terbatas bersama fadhil pada hackathon tekweb dengan fokus pada kecepatan akses, visualisasi menu kuliner yang menggugah, serta kemudahan navigasi pelanggan di perangkat mobile.',
+        'Dibangun dalam waktu terbatas bersama tim pada ajang hackathon dengan fokus pada kecepatan akses, visualisasi menu kuliner yang menggugah, serta kemudahan navigasi pelanggan di perangkat mobile.',
       features: [
         'Katalog menu kuliner digital yang ringkas dan mudah dijelajahi pelanggan',
         'Informasi lokasi dan profil usaha lokal yang jelas serta cepat diakses',
@@ -113,37 +120,79 @@
       </div>`;
   }
 
-  // Render Keahlian
+  // Interactive Stack Filter & Render Keahlian
+  const skillFiltersEl = document.getElementById('skill-filters');
   const skillsContainer = document.getElementById('skills-container');
-  skillsContainer.innerHTML = skillGroups
-    .map(function (group, idx) {
-      const borderClass = idx > 0 ? 'pt-4 border-t border-slate-100' : '';
-      const badges = group.items
-        .map(function (skill) {
-          return `<span tabindex="0" class="skill-badge">${skill}</span>`;
-        })
-        .join('');
-      return `
-        <div class="${borderClass}">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">${group.title}</h4>
-          <div class="flex flex-wrap gap-2">${badges}</div>
-        </div>`;
-    })
-    .join('');
+  let activeFilter = 'all';
 
-  // Render Kartu Proyek
+  function renderFilterTabs() {
+    skillFiltersEl.innerHTML = filterTabs
+      .map(function (tab) {
+        const isActive = tab.key === activeFilter;
+        const activeClass = isActive ? 'filter-tab-active' : '';
+        return `
+          <button
+            type="button"
+            role="tab"
+            data-filter="${tab.key}"
+            aria-selected="${isActive}"
+            class="filter-tab ${activeClass}"
+          >
+            ${tab.label}
+          </button>`;
+      })
+      .join('');
+  }
+
+  function renderSkills(filterKey) {
+    const visibleGroups =
+      filterKey === 'all'
+        ? skillGroups
+        : skillGroups.filter(function (group) {
+            return group.key === filterKey;
+          });
+
+    skillsContainer.innerHTML = visibleGroups
+      .map(function (group, idx) {
+        const borderClass = idx > 0 ? 'pt-4 border-t border-slate-200' : '';
+        const badges = group.items
+          .map(function (skill) {
+            return `<span tabindex="0" class="skill-badge">${skill}</span>`;
+          })
+          .join('');
+        return `
+          <div class="${borderClass}">
+            <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">${group.title}</h4>
+            <div class="flex flex-wrap gap-2">${badges}</div>
+          </div>`;
+      })
+      .join('');
+  }
+
+  skillFiltersEl.addEventListener('click', function (event) {
+    const tabBtn = event.target.closest('[data-filter]');
+    if (!tabBtn) return;
+    activeFilter = tabBtn.getAttribute('data-filter');
+    renderFilterTabs();
+    renderSkills(activeFilter);
+  });
+
+  renderFilterTabs();
+  renderSkills(activeFilter);
+
+  // Render Kartu Proyek dengan Nomor Indeks Oversized
   const projectsGrid = document.getElementById('projects-grid');
   projectsGrid.innerHTML = projects
     .map(function (p) {
       const tagBadges = p.tags
         .map(function (t) {
-          return `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">${t}</span>`;
+          return `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-sand border border-obsidian/20 text-obsidian">${t}</span>`;
         })
         .join('');
       return `
-        <article class="group bg-sand/50 rounded-xl border border-slate-200 overflow-hidden flex flex-col transition duration-200 hover:-translate-y-1 hover:border-obsidian focus-within:ring-2 focus-within:ring-amber-accent active:scale-[0.99]">
-          <div class="bg-obsidian p-4 border-b border-slate-200">
-            <div class="rounded-lg border border-slate-700 bg-charcoal overflow-hidden">
+        <article class="group bg-white rounded-md border-2 border-obsidian overflow-hidden flex flex-col transition duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal focus-within:ring-2 focus-within:ring-amber-accent active:translate-x-0 active:translate-y-0 active:shadow-none">
+          <div class="bg-obsidian p-4 pb-8 border-b-2 border-obsidian">
+            <div class="rounded-md border border-slate-700 bg-charcoal overflow-hidden">
               <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-700/80 bg-obsidian/70">
                 <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-slate-600"></span>
@@ -155,10 +204,14 @@
               ${renderWireframe(p.wireframe)}
             </div>
           </div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-xs font-semibold text-amber-600">${p.number}</span>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">${p.category}</span>
+          <div class="px-6 pb-6 pt-0 flex flex-col flex-1">
+            <div class="flex items-end justify-between gap-3 -mt-7 mb-4 relative z-10">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-md bg-amber-accent text-obsidian border-2 border-obsidian shadow-[3px_3px_0px_#0B0F17] font-display text-3xl font-bold leading-none">
+                ${p.number}
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-600 bg-sand px-2.5 py-1 rounded border border-obsidian/20">
+                ${p.category}
+              </span>
             </div>
             <h3 class="font-display text-xl font-bold text-obsidian">${p.title}</h3>
             <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">${p.shortDesc}</p>
@@ -192,6 +245,67 @@
     });
   });
 
+  // Scroll Spy Navbar
+  const spySectionIds = ['home', 'tentang', 'proyek', 'kontak'];
+  const spySections = spySectionIds
+    .map(function (id) {
+      return document.getElementById(id);
+    })
+    .filter(Boolean);
+  const desktopNavLinks = document.querySelectorAll('.nav-link[data-section]');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link[data-section]');
+  let currentSection = '';
+  let spyTicking = false;
+
+  function setActiveLink(sectionId) {
+    if (sectionId === currentSection) return;
+    currentSection = sectionId;
+
+    desktopNavLinks.forEach(function (link) {
+      const isActive = link.getAttribute('data-section') === sectionId;
+      link.classList.toggle('nav-link-active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+
+    mobileNavLinks.forEach(function (link) {
+      const isActive = link.getAttribute('data-section') === sectionId;
+      link.classList.toggle('mobile-nav-link-active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function updateScrollSpy() {
+    spyTicking = false;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) {
+      setActiveLink('kontak');
+      return;
+    }
+
+    // Titik acuan: sepertiga atas viewport (di bawah navbar sticky)
+    const probeY = window.scrollY + window.innerHeight * 0.35;
+    let activeId = spySectionIds[0];
+    spySections.forEach(function (section) {
+      if (section.offsetTop <= probeY) activeId = section.id;
+    });
+    setActiveLink(activeId);
+  }
+
+  window.addEventListener(
+    'scroll',
+    function () {
+      if (!spyTicking) {
+        spyTicking = true;
+        window.requestAnimationFrame(updateScrollSpy);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', updateScrollSpy);
+  updateScrollSpy();
+
   // Interaksi Modal Detail Proyek
   const modal = document.getElementById('project-modal');
   const modalTitle = document.getElementById('modal-title');
@@ -224,7 +338,7 @@
 
     modalTags.innerHTML = data.tags
       .map(function (tag) {
-        return `<span class="font-mono text-xs px-2.5 py-1 rounded border border-slate-200 bg-sand text-obsidian">${tag}</span>`;
+        return `<span class="font-mono text-xs px-2.5 py-1 rounded border border-obsidian/20 bg-sand text-obsidian">${tag}</span>`;
       })
       .join('');
 
