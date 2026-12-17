@@ -183,11 +183,14 @@
 
                 <div class="p-1.5 rounded-full border border-slate-700 bg-obsidian/70">
                   <div
-                    class="w-40 h-40 sm:w-44 sm:h-44 rounded-full border-2 border-amber-accent bg-charcoal flex items-center justify-center"
-                    role="img"
-                    aria-label="Inisial profil Muhammad Nabil Izazi"
+                    class="w-40 h-40 sm:w-44 sm:h-44 rounded-full border-2 border-amber-accent bg-charcoal overflow-hidden flex items-center justify-center"
                   >
-                    <span class="font-display text-4xl sm:text-5xl font-bold tracking-wider text-white">MNI</span>
+                    <img
+                      src="https://raw.githubusercontent.com/Nabil-izazi/tugas-praktikum-p6/main/avatar.jpg"
+                      alt="Foto profil Muhammad Nabil Izazi"
+                      class="w-full h-full object-cover"
+                      onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'font-display text-4xl sm:text-5xl font-bold tracking-wider text-white', textContent: 'MNI' }))"
+                    />
                   </div>
                 </div>
               </div>
